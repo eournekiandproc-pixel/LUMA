@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMA | Jewelry Boutique</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #faf8f3;
+    color: #302820;
+}
+
+header {
+    background: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 32px;
+    letter-spacing: 7px;
+    color: #a88750;
+}
+
+nav a {
+    text-decoration: none;
+    color: #302820;
+    margin: 0 9px;
+    font-size: 14px;
+}
+
+nav a:hover { color: #a88750; }
+
+.hero {
+    min-height: 480px;
+    background:
+        linear-gradient(#0006, #0006),
+        url("https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 25px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    letter-spacing: 6px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #a88750;
+    color: white;
+    padding: 13px 28px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.btn:hover { background: #806338; }
+
+section { padding: 70px 8%; }
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+.subtitle {
+    text-align: center;
+    color: #8b7b67;
+    margin-bottom: 35px;
+    font-size: 15px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.controls input,
+.controls select {
+    padding: 12px;
+    border: 1px solid #d6c8b1;
+    background: white;
+    color: #302820;
+    min-width: 180px;
+}
+
+.controls button {
+    padding: 11px 18px;
+    border: 1px solid #a88750;
+    background: transparent;
+    cursor: pointer;
+    color: #302820;
+}
+
+.controls button:hover,
+.controls button.active {
+    background: #a88750;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.product {
+    background: white;
+    text-align: center;
+    padding-bottom: 22px;
+    overflow: hidden;
+    transition: transform .3s;
+}
+
+.product:hover { transform: translateY(-5px); }
+
+.product img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+    background: #eee8dd;
+}
+
+.product h3 {
+    margin: 18px 0 8px;
+    font-weight: normal;
+    font-size: 19px;
+}
+
+.product small {
+    display: block;
+    color: #a88750;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.product p {
+    color: #a88750;
+    margin-bottom: 15px;
+}
+
+.product button {
+    background: #302820;
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    cursor: pointer;
+}
+
+.product button:hover { background: #a88750; }
+
+.product .christmas-tag {
+    display: inline-block;
+    background: #8b3030;
+    color: white;
+    padding: 6px 10px;
+    margin: 0 0 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.christmas-section {
+    background: #f0e9df;
+}
+
+.christmas-banner {
+    text-align: center;
+    background: #713b36;
+    color: white;
+    padding: 45px 20px;
+    margin-bottom: 35px;
+}
+
+.christmas-banner h2 {
+    font-size: 34px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.christmas-banner p {
+    line-height: 1.8;
+}
+
+.cart { background: #eee8dd; }
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #d5c9b8;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.cart-item button {
+    padding: 5px 10px;
+    cursor: pointer;
+    border: 1px solid #a88750;
+    background: white;
+}
+
+.cart-total {
+    margin-top: 25px;
+    font-size: 22px;
+}
+
+.about {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    line-height: 2;
+    font-size: 16px;
+}
+
+.contact {
+    background: #eee8dd;
+    text-align: center;
+    line-height: 2.2;
+}
+
+.quiz { background: #f5f0e7; }
+
+.quiz-container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+}
+
+.quiz-intro {
+    text-align: center;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.question {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee8dd;
+}
+
+.question h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+.question label {
+    display: block;
+    padding: 9px;
+    cursor: pointer;
+}
+
+.question label:hover { background: #f5f0e7; }
+
+.question input {
+    margin-right: 10px;
+    accent-color: #a88750;
+}
+
+.quiz-submit {
+    display: block;
+    margin: 25px auto 0;
+}
+
+#quiz-result {
+    text-align: center;
+    margin-top: 25px;
+    line-height: 1.8;
+    font-size: 18px;
+    color: #a88750;
+}
+
+footer {
+    background: #302820;
+    color: white;
+    text-align: center;
+    padding: 28px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+@media(max-width: 600px) {
+    header { justify-content: center; }
+    nav { text-align: center; }
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+    .hero h1 { font-size: 34px; }
+    section { padding: 45px 5%; }
+    .quiz-container { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">LUMA</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#shop">Collection</a>
+        <a href="#christmas">Christmas</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#quiz">Jewelry Quiz</a>
+        <a href="#cart">Cart (<span id="cart-count">0</span>)</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>TIMELESS ELEGANCE</h1>
+    <p>Discover jewelry that tells your story.</p>
+    <a href="#shop" class="btn">EXPLORE COLLECTION</a>
+</div>
+
+<section id="shop">
+    <h2 class="section-title">OUR COLLECTION</h2>
+    <p class="subtitle">Beautiful details. Timeless designs. Made to shine.</p>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search jewelry..." oninput="displayProducts()">
+
+        <button class="active" onclick="filterProducts('All',this)">All</button>
+        <button onclick="filterProducts('Rings',this)">Rings</button>
+        <button onclick="filterProducts('Necklaces',this)">Necklaces</button>
+        <button onclick="filterProducts('Bracelets',this)">Bracelets</button>
+        <button onclick="filterProducts('Earrings',this)">Earrings</button>
+
+        <select id="sort" onchange="displayProducts()">
+            <option value="default">Sort by</option>
+            <option value="az">Name: A to Z</option>
+            <option value="za">Name: Z to A</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+    </div>
+
+    <div class="products" id="product-list"></div>
+</section>
+
+<section class="christmas-section" id="christmas">
+    <div class="christmas-banner">
+        <h2>THE CHRISTMAS COLLECTION</h2>
+        <p>A little sparkle makes the season even more magical.</p>
+        <p>Exclusive festive pieces, created for the most special moments.</p>
+    </div>
+    <div class="products" id="christmas-list"></div>
+</section>
+
+<section class="cart" id="cart">
+    <h2 class="section-title">YOUR SHOPPING BAG</h2>
+    <div id="cart-items">
+        <p>Your shopping bag is empty.</p>
+    </div>
+    <div class="cart-total">
+        Total: <span id="total">0</span> ֏
+    </div>
+    <br>
+    <button class="btn" onclick="checkout()">PROCEED TO CHECKOUT</button>
+</section>
+
+<section id="about">
+    <h2 class="section-title">THE STORY OF LUMA</h2>
+    <div class="about">
+        <p>
+            Welcome to LUMA, a jewelry destination inspired by
+            elegance, beauty, and individuality.
+            Our collection features carefully selected rings,
+            necklaces, bracelets, and earrings designed to
+            complement every style and occasion.
+            We believe that jewelry is more than an accessory.
+            It represents memories, emotions, and personal
+            expression. At LUMA, every detail matters.
+        </p>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">CONTACT US</h2>
+    <p>Email: lumastore@example.com</p>
+    <p>Instagram: @luma.jewelry</p>
+    <p>Thank you for choosing LUMA.</p>
+</section>
+
+<section class="quiz" id="quiz">
+    <h2 class="section-title">THE JEWELRY QUIZ</h2>
+    <p class="subtitle">How much do you know about the world of jewelry?</p>
+
+    <div class="quiz-container">
+        <div class="quiz-intro">
+            <p>Test your jewelry knowledge with our four-question challenge!</p>
+            <p>Choose your answers and discover your score.</p>
+        </div>
+
+        <form id="quiz-form">
+            <div class="question">
+                <h3>1. Which precious metal is represented by the symbol Au?</h3>
+                <label><input type="radio" name="q1" value="a"> Silver</label>
+                <label><input type="radio" name="q1" value="b"> Gold</label>
+                <label><input type="radio" name="q1" value="c"> Platinum</label>
+            </div>
+
+            <div class="question">
+                <h3>2. Which gemstone is traditionally associated with April?</h3>
+                <label><input type="radio" name="q2" value="a"> Emerald</label>
+                <label><input type="radio" name="q2" value="b"> Ruby</label>
+                <label><input type="radio" name="q2" value="c"> Diamond</label>
+            </div>
+
+            <div class="question">
+                <h3>3. What is the main purpose of a jewelry hallmark?</h3>
+                <label><input type="radio" name="q3" value="a"> To indicate the metal's purity</label>
+                <label><input type="radio" name="q3" value="b"> To describe the jewelry's color</label>
+                <label><input type="radio" name="q3" value="c"> To show its original price</label>
+            </div>
+
+            <div class="question">
+                <h3>4. Which gemstone is known for its deep green color?</h3>
+                <label><input type="radio" name="q4" value="a"> Sapphire</label>
+                <label><input type="radio" name="q4" value="b"> Emerald</label>
+                <label><input type="radio" name="q4" value="c"> Amethyst</label>
+            </div>
+
+            <button type="submit" class="btn quiz-submit">SUBMIT MY ANSWERS</button>
+        </form>
+
+        <div id="quiz-result" aria-live="polite"></div>
+    </div>
+</section>
+
+<footer>
+    <p>LUMA JEWELRY</p>
+    <p>Elegance never goes out of style.</p>
+    <p>© 2026 LUMA. All rights reserved.</p>
+</footer>
+
+<script>
+const products = [
+    {
+        name: "Armenian Silver Necklace",
+        brand: "PREGOMESH INSPIRED",
+        price: 45000,
+        category: "Necklaces",
+        image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600"
+    },
+    {
+        name: "Traditional Statement Earrings",
+        brand: "PREGOMESH INSPIRED",
+        price: 38000,
+        category: "Earrings",
+        image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600"
+    },
+    {
+        name: "Gold Ethnic Bracelet",
+        brand: "PREGOMESH INSPIRED",
+        price: 52000,
+        category: "Bracelets",
+        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"
+    },
+    {
+        name: "Traditional Silver Ring",
+        brand: "PREGOMESH INSPIRED",
+        price: 42000,
+        category: "Rings",
+        image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600"
+    },
+    {
+        name: "Sparkling Silver Ring",
+        brand: "PANDORA INSPIRED",
+        price: 32000,
+        category: "Rings",
+        image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600"
+    },
+    {
+        name: "Heart Charm Bracelet",
+        brand: "PANDORA INSPIRED",
+        price: 58000,
+        category: "Bracelets",
+        image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600"
+    },
+    {
+        name: "Silver Heart Necklace",
+        brand: "PANDORA INSPIRED",
+        price: 42000,
+        category: "Necklaces",
+        image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600"
+    },
+    {
+        name: "Elegant Silver Earrings",
+        brand: "PANDORA INSPIRED",
+        price: 29000,
+        category: "Earrings",
+        image: "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600"
+    },
+    {
+        name: "Golden Hoop Earrings",
+        brand: "STRADIVARIUS",
+        price: 8900,
+        category: "Earrings",
+        image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600"
+    },
+    {
+        name: "Layered Gold Necklace",
+        brand: "STRADIVARIUS",
+        price: 12500,
+        category: "Necklaces",
+        image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600"
+    },
+    {
+        name: "Minimalist Gold Rings",
+        brand: "STRADIVARIUS",
+        price: 7500,
+        category: "Rings",
+        image: "https://images.unsplash.com/photo-1603561596112-0a132b757442?w=600"
+    },
+    {
+        name: "Modern Chain Bracelet",
+        brand: "STRADIVARIUS",
+        price: 9900,
+        category: "Bracelets",
+        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"
+    },
+    {
+        name: "Crystal Drop Earrings",
+        brand: "SWAROVSKI INSPIRED",
+        price: 65000,
+        category: "Earrings",
+        image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600"
+    },
+    {
+        name: "Crystal Pendant Necklace",
+        brand: "SWAROVSKI INSPIRED",
+        price: 72000,
+        category: "Necklaces",
+        image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600"
+    },
+    {
+        name: "Crystal Silver Ring",
+        brand: "SWAROVSKI INSPIRED",
+        price: 49000,
+        category: "Rings",
+        image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600"
+    },
+    {
+        name: "Pearl Elegance Ring",
+        brand: "LUMA EXCLUSIVE",
+        price: 25000,
+        category: "Rings",
+        image: "https://images.unsplash.com/photo-1603561596112-0a132b757442?w=600"
+    },
+    {
+        name: "Golden Butterfly Necklace",
+        brand: "LUMA EXCLUSIVE",
+        price: 35000,
+        category: "Necklaces",
+        image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600"
+    },
+    {
+        name: "Classic Pearl Bracelet",
+        brand: "LUMA EXCLUSIVE",
+        price: 28000,
+        category: "Bracelets",
+        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"
+    },
+    {
+        name: "Golden Star Earrings",
+        brand: "LUMA EXCLUSIVE",
+        price: 22000,
+        category: "Earrings",
+        image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600"
+    }
+];
+
+const christmasProducts = [
+    {
+        name: "Snowflake Silver Necklace",
+        brand: "CHRISTMAS EXCLUSIVE",
+        price: 32000,
+        category: "Necklaces",
+        image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600"
+    },
+    {
+        name: "Golden Star Earrings",
+        brand: "CHRISTMAS EXCLUSIVE",
+        price: 24500,
+        category: "Earrings",
+        image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600"
+    },
+    {
+        name: "Winter Pearl Bracelet",
+        brand: "CHRISTMAS EXCLUSIVE",
+        price: 29000,
+        category: "Bracelets",
+        image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600"
+    },
+    {
+        name: "Frosted Crystal Ring",
+        brand: "CHRISTMAS EXCLUSIVE",
+        price: 36500,
+        category: "Rings",
+        image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600"
+    }
+];
+
+let currentCategory = "All";
+let cart = [];
+
+function formatPrice(price) {
+    return price.toLocaleString("hy-AM") + " ֏";
+}
+
+function createProductCard(product, index, isChristmas = false) {
+    const tag = isChristmas
+        ? '<div class="christmas-tag">CHRISTMAS EXCLUSIVE</div>'
+        : '';
+
+    return `
+        <div class="product">
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600';"
+            >
+            <h3>${product.name}</h3>
+            <small>${product.brand}</small>
+            ${tag}
+            <p>${formatPrice(product.price)}</p>
+            <button onclick="addToCart('${isChristmas ? 'christmas' : 'regular'}',${index})">
+                ADD TO BAG
+            </button>
+        </div>
+    `;
+}
+
+function displayProducts() {
+    const search = document.getElementById("search").value.toLowerCase();
+    const sort = document.getElementById("sort").value;
+
+    let filtered = products.filter(product => {
+        const matchesCategory =
+            currentCategory === "All" ||
+            product.category === currentCategory;
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(search) ||
+            product.brand.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+    });
+
+    if (sort === "az") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sort === "za") {
+        filtered.sort((a, b) => b.name.localeCompare(a.name));
+    } else if (sort === "low") {
+        filtered.sort((a, b) => a.price - b.price);
+    } else if (sort === "high") {
+        filtered.sort((a, b) => b.price - a.price);
+    }
+
+    const container = document.getElementById("product-list");
+
+    if (filtered.length === 0) {
+        container.innerHTML = "<p>No jewelry found.</p>";
+        return;
+    }
+
+    container.innerHTML = filtered.map(product => {
+        const index = products.indexOf(product);
+        return createProductCard(product, index);
+    }).join("");
+}
+
+function displayChristmasProducts() {
+    const container = document.getElementById("christmas-list");
+    container.innerHTML = christmasProducts.map((product, index) =>
+        createProductCard(product, index, true)
+    ).join("");
+}
+
+function filterProducts(category, button) {
+    currentCategory = category;
+
+    document.querySelectorAll(".controls button")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+    displayProducts();
+}
+
+function addToCart(collection, index) {
+    const product = collection === "christmas"
+        ? christmasProducts[index]
+        : products[index];
+
+    const existing = cart.find(item => item.name === product.name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+    const container = document.getElementById("cart-items");
+    container.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p>Your shopping bag is empty.</p>";
+    }
+
+    cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+        count += item.quantity;
+
+        container.innerHTML += `
+            <div class="cart-item">
+                <span>${item.name} - ${formatPrice(item.price)}</span>
+                <div>
+                    <button onclick="changeQuantity(${index},-1)">-</button>
+                    ${item.quantity}
+                    <button onclick="changeQuantity(${index},1)">+</button>
+                    <button onclick="removeItem(${index})">Remove</button>
+                </div>
+            </div>
+        `;
+    });
+
+    document.getElementById("total").textContent =
+        total.toLocaleString("hy-AM");
+
+    document.getElementById("cart-count").textContent = count;
+}
+
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Your shopping bag is empty!");
+        return;
+    }
+
+    alert("Thank you for shopping at LUMA! This is a demo checkout.");
+    cart = [];
+    updateCart();
+}
+
+document.getElementById("quiz-form")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+        const selected = document.querySelector(
+            `input[name="${question}"]:checked`
+        );
+
+        if (!selected) {
+            alert("Please answer all four questions!");
+            return;
+        }
+
+        if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    let message = "";
+
+    if (score === 4) {
+        message = "Perfect! You are a true jewelry expert!";
+    } else if (score === 3) {
+        message = "Amazing! You know a lot about jewelry!";
+    } else if (score === 2) {
+        message = "Good job! Keep discovering the world of jewelry!";
+    } else {
+        message = "Keep learning! There is so much more to discover!";
+    }
+
+    document.getElementById("quiz-result").innerHTML =
+        `Your score: ${score}/4<br>${message}`;
+});
+
+displayProducts();
+displayChristmasProducts();
+updateCart();
+</script>
+
+</body>
+<div class="christmas-decor christmas-left">
+    <span>❄️</span>
+    <span>🎄</span>
+    <span>✨</span>
+    <span>⭐</span>
+    <span>❄️</span>
+    <span>🎀</span>
+</div>
+
+<div class="christmas-decor christmas-right">
+    <span>⭐</span>
+    <span>❄️</span>
+    <span>🎄</span>
+    <span>✨</span>
+    <span>🎀</span>
+    <span>❄️</span>
+</div>
+</html>
+

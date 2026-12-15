@@ -1,0 +1,766 @@
+"use strict";
+
+/* =================================
+   LUXE JEWELRY STORE
+   PRODUCTS AND PRICES
+================================= */
+
+const products = [
+
+  // PANDORA
+
+  {
+    id: 1,
+    brand: "PANDORA",
+    name: "Silver Moments Bracelet",
+    category: "Bracelets",
+    price: 32400,
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700"
+  },
+  {
+    id: 2,
+    brand: "PANDORA",
+    name: "Heart Silver Necklace",
+    category: "Necklaces",
+    price: 44300,
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700"
+  },
+  {
+    id: 3,
+    brand: "PANDORA",
+    name: "Crystal Silver Ring",
+    category: "Rings",
+    price: 24500,
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700"
+  },
+  {
+    id: 4,
+    brand: "PANDORA",
+    name: "Pearl Earrings",
+    category: "Earrings",
+    price: 27500,
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700"
+  },
+  {
+    id: 5,
+    brand: "PANDORA",
+    name: "Gold Plated Ring",
+    category: "Rings",
+    price: 49500,
+    image: "https://images.unsplash.com/photo-1598560917807-1bae44bd2be8?w=700"
+  },
+  {
+    id: 6,
+    brand: "PANDORA",
+    name: "Silver Heart Charm",
+    category: "Charms",
+    price: 12500,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700"
+  },
+  {
+    id: 7,
+    brand: "PANDORA",
+    name: "Golden Chain Necklace",
+    category: "Necklaces",
+    price: 39900,
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700"
+  },
+  {
+    id: 8,
+    brand: "PANDORA",
+    name: "Classic Hoop Earrings",
+    category: "Earrings",
+    price: 18900,
+    image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?w=700"
+  },
+
+  // PREGOMESH
+
+  {
+    id: 9,
+    brand: "PREGOMESH",
+    name: "Armenian Gold Necklace",
+    category: "Necklaces",
+    price: 198000,
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700"
+  },
+  {
+    id: 10,
+    brand: "PREGOMESH",
+    name: "Traditional Silver Ring",
+    category: "Rings",
+    price: 35000,
+    image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?w=700"
+  },
+  {
+    id: 11,
+    brand: "PREGOMESH",
+    name: "Gold Cross Pendant",
+    category: "Charms",
+    price: 490000,
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700"
+  },
+  {
+    id: 12,
+    brand: "PREGOMESH",
+    name: "Silver Heritage Bracelet",
+    category: "Bracelets",
+    price: 55000,
+    image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700"
+  },
+  {
+    id: 13,
+    brand: "PREGOMESH",
+    name: "Elegant Gold Earrings",
+    category: "Earrings",
+    price: 198000,
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700"
+  },
+  {
+    id: 14,
+    brand: "PREGOMESH",
+    name: "Silver Armenian Pendant",
+    category: "Charms",
+    price: 28000,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700"
+  },
+
+  // STRADIVARIUS
+
+  {
+    id: 15,
+    brand: "STRADIVARIUS",
+    name: "Minimal Gold Ring",
+    category: "Rings",
+    price: 8900,
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700"
+  },
+  {
+    id: 16,
+    brand: "STRADIVARIUS",
+    name: "Golden Hoop Earrings",
+    category: "Earrings",
+    price: 12500,
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700"
+  },
+  {
+    id: 17,
+    brand: "STRADIVARIUS",
+    name: "Layered Gold Necklace",
+    category: "Necklaces",
+    price: 15900,
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700"
+  },
+  {
+    id: 18,
+    brand: "STRADIVARIUS",
+    name: "Elegant Silver Bracelet",
+    category: "Bracelets",
+    price: 10900,
+    image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=700"
+  },
+
+  // CHRISTMAS EXCLUSIVE COLLECTION
+
+  {
+    id: 19,
+    brand: "LUXE",
+    name: "Christmas Star Necklace",
+    category: "Necklaces",
+    price: 24500,
+    image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700",
+    christmas: true
+  },
+  {
+    id: 20,
+    brand: "LUXE",
+    name: "Golden Snowflake Earrings",
+    category: "Earrings",
+    price: 18900,
+    image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=700",
+    christmas: true
+  },
+  {
+    id: 21,
+    brand: "LUXE",
+    name: "Winter Crystal Ring",
+    category: "Rings",
+    price: 32000,
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700",
+    christmas: true
+  },
+  {
+    id: 22,
+    brand: "LUXE",
+    name: "Red Christmas Charm",
+    category: "Charms",
+    price: 14500,
+    image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700",
+    christmas: true
+  },
+  {
+    id: 23,
+    brand: "LUXE",
+    name: "Golden Holiday Bracelet",
+    category: "Bracelets",
+    price: 27900,
+    image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700",
+    christmas: true
+  },
+  {
+    id: 24,
+    brand: "LUXE",
+    name: "Winter Pearl Necklace",
+    category: "Necklaces",
+    price: 36500,
+    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700",
+    christmas: true
+  }
+
+];
+
+
+/* =================================
+   SAVE AND LOAD INFORMATION
+================================= */
+
+function loadData(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+let cart = loadData("luxe-cart", []);
+let favorites = loadData("luxe-favorites", []);
+
+function saveData() {
+  localStorage.setItem("luxe-cart", JSON.stringify(cart));
+  localStorage.setItem("luxe-favorites", JSON.stringify(favorites));
+}
+
+
+/* =================================
+   HTML ELEMENTS
+================================= */
+
+const productGrid = document.getElementById("productGrid");
+const favoriteGrid = document.getElementById("favoriteGrid");
+const cartItems = document.getElementById("cartItems");
+
+const cartPanel = document.getElementById("cartPanel");
+const overlay = document.getElementById("overlay");
+
+const searchInput = document.getElementById("searchInput");
+const brandFilter = document.getElementById("brandFilter");
+const categoryFilter = document.getElementById("categoryFilter");
+const sortFilter = document.getElementById("sortFilter");
+
+
+/* =================================
+   PRICE FORMAT
+================================= */
+
+function formatPrice(value) {
+  return new Intl.NumberFormat("en-US").format(value) + " AMD";
+}
+
+
+/* =================================
+   NOTIFICATION
+================================= */
+
+let toastTimer;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2200);
+}
+
+
+/* =================================
+   CREATE PRODUCT CARDS
+================================= */
+
+function createProductCard(product) {
+  const isFavorite = favorites.includes(product.id);
+
+  return `
+    <article class="product-card">
+
+      <div class="product-image">
+
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x700/f3eee5/927448?text=LUXE+JEWELRY'"
+        >
+
+        ${product.christmas ? `
+          <span class="product-badge">CHRISTMAS EDITION</span>
+        ` : ""}
+
+        <button
+          class="favorite-button ${isFavorite ? "active" : ""}"
+          data-favorite="${product.id}"
+          aria-label="Toggle favourite"
+        >
+          ${isFavorite ? "♥" : "♡"}
+        </button>
+
+      </div>
+
+      <div class="product-info">
+
+        <p class="product-brand">${product.brand}</p>
+
+        <h3 class="product-name">${product.name}</h3>
+
+        <p class="product-category">${product.category}</p>
+
+        <div class="product-bottom">
+
+          <span class="product-price">
+            ${formatPrice(product.price)}
+          </span>
+
+          <button
+            class="add-button"
+            data-add="${product.id}"
+          >
+            ADD TO BAG +
+          </button>
+
+        </div>
+
+      </div>
+
+    </article>
+  `;
+}
+
+
+/* =================================
+   DISPLAY PRODUCTS
+================================= */
+
+function renderProducts() {
+
+  const search = searchInput.value.toLowerCase().trim();
+
+  const selectedBrand = brandFilter.value;
+  const selectedCategory = categoryFilter.value;
+  const sort = sortFilter.value;
+
+  let filteredProducts = products.filter(product => {
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.brand.toLowerCase().includes(search) ||
+      product.category.toLowerCase().includes(search);
+
+    const matchesBrand =
+      selectedBrand === "all" ||
+      product.brand === selectedBrand;
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      product.category === selectedCategory;
+
+    return matchesSearch && matchesBrand && matchesCategory;
+
+  });
+
+  if (sort === "low") {
+    filteredProducts.sort((a, b) => a.price - b.price);
+  }
+
+  if (sort === "high") {
+    filteredProducts.sort((a, b) => b.price - a.price);
+  }
+
+  if (sort === "name") {
+    filteredProducts.sort((a, b) =>
+      a.name.localeCompare(b.name)
+    );
+  }
+
+  productGrid.innerHTML = filteredProducts
+    .map(createProductCard)
+    .join("");
+
+  document.getElementById("productTotal").textContent =
+    filteredProducts.length + " PRODUCTS";
+
+  document.getElementById("emptyMessage").hidden =
+    filteredProducts.length !== 0;
+
+}
+
+
+/* =================================
+   FAVOURITES
+================================= */
+
+function toggleFavorite(id) {
+
+  if (favorites.includes(id)) {
+
+    favorites = favorites.filter(item => item !== id);
+
+    showToast("Removed from favourites");
+
+  } else {
+
+    favorites.push(id);
+
+    showToast("Added to favourites!");
+
+  }
+
+  saveData();
+
+  renderProducts();
+  renderFavorites();
+}
+
+
+function renderFavorites() {
+
+  const favouriteProducts = products.filter(product =>
+    favorites.includes(product.id)
+  );
+
+  favoriteGrid.innerHTML = favouriteProducts
+    .map(createProductCard)
+    .join("");
+
+  document.getElementById("favoriteEmpty").hidden =
+    favouriteProducts.length !== 0;
+
+  document.getElementById("favoriteCount").textContent =
+    favorites.length;
+
+}
+
+
+/* =================================
+   ADD TO CART
+================================= */
+
+function addToCart(id) {
+
+  const existingItem = cart.find(item => item.id === id);
+
+  if (existingItem) {
+
+    existingItem.quantity++;
+
+  } else {
+
+    cart.push({
+      id: id,
+      quantity: 1
+    });
+
+  }
+
+  saveData();
+  renderCart();
+
+  showToast("Product added to your shopping bag!");
+
+}
+
+
+/* =================================
+   CHANGE QUANTITY
+================================= */
+
+function changeQuantity(id, amount) {
+
+  const item = cart.find(item => item.id === id);
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+
+    cart = cart.filter(product => product.id !== id);
+
+  }
+
+  saveData();
+  renderCart();
+
+}
+
+
+/* =================================
+   REMOVE FROM CART
+================================= */
+
+function removeFromCart(id) {
+
+  cart = cart.filter(item => item.id !== id);
+
+  saveData();
+  renderCart();
+
+  showToast("Product removed from bag");
+
+}
+
+
+/* =================================
+   DISPLAY SHOPPING CART
+================================= */
+
+function renderCart() {
+
+  let totalQuantity = 0;
+  let totalPrice = 0;
+
+  cart = cart.filter(item => {
+    const product = products.find(p => p.id === item.id);
+    return product && Number.isInteger(item.quantity) && item.quantity > 0;
+  });
+
+  cart.forEach(item => {
+
+    const product = products.find(p => p.id === item.id);
+
+    totalQuantity += item.quantity;
+    totalPrice += product.price * item.quantity;
+
+  });
+
+  document.getElementById("cartCount").textContent =
+    totalQuantity;
+
+  document.getElementById("cartPanelCount").textContent =
+    "(" + totalQuantity + ")";
+
+  document.getElementById("cartTotal").textContent =
+    formatPrice(totalPrice);
+
+  if (cart.length === 0) {
+
+    cartItems.innerHTML = `
+      <div class="empty-message">
+        ♡
+        <p>Your shopping bag is empty.</p>
+        <p>Find something beautiful!</p>
+      </div>
+    `;
+
+    saveData();
+    return;
+
+  }
+
+  cartItems.innerHTML = cart.map(item => {
+
+    const product = products.find(p => p.id === item.id);
+
+    return `
+
+      <div class="cart-item">
+
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          onerror="this.onerror=null;this.src='https://placehold.co/200x200/f3eee5/927448?text=LUXE'"
+        >
+
+        <div>
+
+          <h3>${product.name}</h3>
+
+          <p>${formatPrice(product.price * item.quantity)}</p>
+
+          <div class="quantity-controls">
+
+            <button data-decrease="${product.id}">−</button>
+
+            <span>${item.quantity}</span>
+
+            <button data-increase="${product.id}">+</button>
+
+          </div>
+
+          <button
+            class="remove-button"
+            data-remove="${product.id}"
+          >
+            REMOVE
+          </button>
+
+        </div>
+
+      </div>
+
+    `;
+
+  }).join("");
+
+  saveData();
+
+}
+
+
+/* =================================
+   OPEN AND CLOSE CART
+================================= */
+
+function openCart() {
+
+  cartPanel.classList.add("open");
+  overlay.classList.add("show");
+
+}
+
+function closeCart() {
+
+  cartPanel.classList.remove("open");
+  overlay.classList.remove("show");
+
+}
+
+document.getElementById("openCart")
+  .addEventListener("click", openCart);
+
+document.getElementById("closeCart")
+  .addEventListener("click", closeCart);
+
+overlay.addEventListener("click", closeCart);
+
+
+/* =================================
+   PRODUCT BUTTON EVENTS
+================================= */
+
+document.addEventListener("click", event => {
+
+  const addButton = event.target.closest("[data-add]");
+  const favoriteButton = event.target.closest("[data-favorite]");
+  const increaseButton = event.target.closest("[data-increase]");
+  const decreaseButton = event.target.closest("[data-decrease]");
+  const removeButton = event.target.closest("[data-remove]");
+
+  if (addButton) {
+    addToCart(Number(addButton.dataset.add));
+  }
+
+  if (favoriteButton) {
+    toggleFavorite(Number(favoriteButton.dataset.favorite));
+  }
+
+  if (increaseButton) {
+    changeQuantity(Number(increaseButton.dataset.increase), 1);
+  }
+
+  if (decreaseButton) {
+    changeQuantity(Number(decreaseButton.dataset.decrease), -1);
+  }
+
+  if (removeButton) {
+    removeFromCart(Number(removeButton.dataset.remove));
+  }
+
+});
+
+
+/* =================================
+   SEARCH AND FILTERS
+================================= */
+
+searchInput.addEventListener("input", renderProducts);
+
+brandFilter.addEventListener("change", renderProducts);
+
+categoryFilter.addEventListener("change", renderProducts);
+
+sortFilter.addEventListener("change", renderProducts);
+
+
+/* =================================
+   FAVOURITES HEADER BUTTON
+================================= */
+
+document.getElementById("favoriteHeader")
+  .addEventListener("click", () => {
+
+    document.getElementById("favorites").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  });
+
+
+/* =================================
+   MOBILE NAVIGATION
+================================= */
+
+document.getElementById("mobileMenu")
+  .addEventListener("click", () => {
+
+    document.getElementById("navigation")
+      .classList.toggle("open");
+
+  });
+
+document.querySelectorAll("#navigation a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    document.getElementById("navigation")
+      .classList.remove("open");
+
+  });
+
+});
+
+
+/* =================================
+   CHECKOUT
+================================= */
+
+document.getElementById("checkoutButton")
+  .addEventListener("click", () => {
+
+    if (cart.length === 0) {
+
+      showToast("Your shopping bag is empty!");
+
+      return;
+
+    }
+
+    showToast("Demo checkout. No payment was collected.");
+
+  });
+
+
+/* =================================
+   INITIALIZE WEBSITE
+================================= */
+
+renderProducts();
+renderFavorites();
+renderCart();
+
+console.log("LUXE Jewelry Store successfully loaded!");
+console.log("Total products:", products.length);
+
